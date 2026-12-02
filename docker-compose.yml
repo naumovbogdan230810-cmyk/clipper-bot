@@ -1,0 +1,24 @@
+name: clipper-bot  # имя папки кириллицей Compose не принимает как имя проекта
+
+services:
+  clipper-bot:
+    build: .
+    image: clipper-bot:latest
+    env_file: .env
+    restart: unless-stopped
+    init: true                    # tini: добивает осиротевшие ffmpeg/yt-dlp и собирает зомби
+    read_only: true               # вся ФС только на чтение…
+    tmpfs:
+      - /tmp:size=4g,mode=1777    # …кроме /tmp; tmpfs живёт в RAM и входит в mem_limit
+    cpus: 2
+    mem_limit: 5g
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,6 @@
+aiogram==3.31.0
+httpx==0.28.1
+python-dotenv==1.2.3
+# [default]  — рекомендуемый набор yt-dlp, включая yt-dlp-ejs (решатель JS-проверок YouTube);
+# [pin-deno] — JS-рантайм Deno: с версии 2025.11 без него YouTube отдаёт не все форматы или падает.
+yt-dlp[default,pin-deno]==2026.8.19
